@@ -1,0 +1,7 @@
+from fastapi import APIRouter
+from app.api.v1.endpoints import tareas
+
+api_router = APIRouter()
+
+
+api_router.include_router(tareas.router, prefix="/tareas", tags=["Tareas"])
