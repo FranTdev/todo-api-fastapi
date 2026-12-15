@@ -65,8 +65,8 @@ pytest -v
 pytest --cov=app --cov-report=term-missing
 ```
 
-There are 8 tests. They replace the database session with an in-memory SQLite database, so they
-run fast and do not change `todo_db.sqlite`. Line coverage is 94%.
+There are 9 tests. They replace the database session with an in-memory SQLite database, so they
+run fast and do not change `todo_db.sqlite`. Line coverage is 95%.
 
 ## What is missing
 
