@@ -70,3 +70,13 @@ def test_actualizar_tarea_inexistente(client):
 def test_eliminar_tarea_inexistente(client):
     response = client.delete("/api/v1/tareas/9999")
     assert response.status_code == 404
+
+def test_actualizar_tarea_con_null_devuelve_422(client):
+    tarea_id = client.post("/api/v1/tareas/", json={"titulo": "Tarea"}).json()["id"]
+
+    assert client.patch(f"/api/v1/tareas/{tarea_id}", json={"titulo": None}).status_code == 422
+    assert client.patch(f"/api/v1/tareas/{tarea_id}", json={"completada": None}).status_code == 422
+
+    response = client.patch(f"/api/v1/tareas/{tarea_id}", json={"descripcion": None})
+    assert response.status_code == 200
+    assert response.json()["titulo"] == "Tarea"
